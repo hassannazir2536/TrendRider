@@ -17,7 +17,7 @@ The main bot trades BTC and ETH with half of its capital by default, and can be 
 Each strategy runs as its own bot with its own capital, dashboard port and settings file
 (`user_data/config.<Strategy>.json`), on OKX by default or on Binance with `-Exchange binance`. You can
 run the same strategy on both exchanges at once; they are separate bots with separate money.
-All three keep a stop-loss order on the exchange so positions stay protected if your PC goes offline.
+All three keep a stop-loss order on the exchange so positions stay protected if the bot goes offline.
 
 **Coins:** BTC, ETH, XRP, SOL, DOGE, TRX, ADA, LINK, SUI, AVAX, BCH, LTC, NEAR, DOT, UNI, AAVE, APT, ARB, INJ, ATOM
 (all against USDT; the list is `pair_whitelist` in `user_data/config.json`).
@@ -130,7 +130,7 @@ Earlier 5m/15m strategies that lost 65–73% are kept in
 
 Paper trading uses live exchange prices with simulated money and sends no real orders. The scripts
 use **OKX by default**; add `-Exchange binance` to any of them for Binance. Open one Command Prompt
-window per bot you want to run and leave them open:
+window per bot you want to run and keep it running:
 
 ```cmd
 cd /d "C:\path\to\TrendRider"
@@ -152,9 +152,6 @@ Dashboards (login is the `api_server` username/password in `config.private.json`
 
 Paper results are kept in `user_data\tradesv3.dryrun*.sqlite`, with `.okx` in the name for OKX bots. Run for **at least 2–4 weeks**
 (the crash strategies need months, since they only trade in crashes) and compare with the backtests.
-
-> The bots only trade while your PC is awake and online. Set Windows sleep to "Never" while they
-> run, or move them to a cloud server later.
 
 ## Capital: how much each bot needs
 
@@ -294,7 +291,7 @@ data it was **not tuned on**. Small tweaks that only improve one backtest are us
 | `research/` | Signal, trend and loss-limit studies, rejected strategies |
 | `.venv/` | Python 3.12 environment with Freqtrade |
 
-## Moving to a cloud server later
+## Running on a server
 
 Any small Linux VPS (1 vCPU, 1–2 GB RAM) is enough; Freqtrade's official Docker image is the easiest
 route. Copy `user_data/` (without `data/` and the `.sqlite` files) and run the same strategy and
